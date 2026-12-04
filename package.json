@@ -1,0 +1,35 @@
+{
+  "name": "realmint",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "description": "RealMint — mint stablecoin liquidity against real-world collateral",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "chain": "node contracts/foundry.cjs anvil --chain-id 31337",
+    "deploy:local": "node contracts/deploy-local.cjs",
+    "contracts:build": "node contracts/foundry.cjs forge build --root contracts",
+    "contracts:test": "node contracts/foundry.cjs forge test --root contracts -vv"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "axios": "^1.21.0",
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
